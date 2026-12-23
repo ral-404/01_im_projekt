@@ -1,16 +1,301 @@
 <!doctype html>
-<html lang="en">
+<html lang="de-CH">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Mein Lieblingsobjekt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falllinie – Rahels GS-Ski</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Rubik+Glitch&display=swap"
+          rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1>Mein Lieblingsobjekt meine Ski</h1>
-<p>Hier kommt ein <strong>Kleintext</strong> hinein den ich anschliessend formulieren und einfügen werde. Dieser aktuelle Text dient als Platzhalter.</p>
 
+<!-- Kopfbereich und Navigation -->
+<header class="kopfzeile">
+
+    <!-- Logo: Klick führt zur Startseite -->
+    <a class="logo" href="index.html">Falllinie</a>
+
+    <!-- Menü mit drei Seiten -->
+    <nav class="menue" aria-label="Hauptmenü">
+        <ul>
+            <!-- aria-current="page" zeigt: Hier bin ich gerade -->
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="ueber-mich.html">Über mich</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Schalter für hell und dunkel -->
+    <button class="umschalter" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+        <span class="umschalter-knopf" aria-hidden="true"></span>
+    </button>
+
+</header>
+<!-- ===== Hauptinhalt ===== -->
+<main>
+
+    <!-- Hero: Einstieg mit Ski und Titel -->
+    <section class="hero">
+
+        <!-- Ski: auf dem Handy ganzer Ski, ab 768px nur die Spitze -->
+        <picture>
+            <source media="(min-width: 768px)" srcset="img/ski-hochkant.png">
+            <img class="hero-ski" src="img/ski-hochkant-mobile.png"
+                 alt="Meine weissen HEAD-GS-Ski, senkrecht aufgestellt">
+        </picture>
+
+        <!-- Text neben dem Ski -->
+        <div class="hero-text">
+            <h1 class="hero-titel">Die Falllinie</h1>
+            <p class="hero-untertitel">Der Ski, der keine Kurven kennt.</p>
+            <p class="hero-einleitung">
+                Das sind meine HEAD-GS-Ski. Weiss, schwarz und gebaut für genau eines: Tempo.
+                Hier erzähle ich, warum ich mit ihnen am liebsten geradeaus fahre.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Intro: worum es auf der Seite geht -->
+    <section class="abschnitt">
+        <div class="zwei-spalten">
+            <h2>Auf der Suche nach der perfekten Spur.</h2>
+            <p>
+                Riesenslalom, kurz GS, ist die Disziplin zwischen Slalom und Super-G:
+                schnell, aber mit weiten, runden Schwüngen. Die Ski dafür sind steif und
+                haben einen grossen Radius. Enge Kurven mögen sie nicht. Dafür liegen sie bei
+                hohem Tempo ruhig auf der Piste, und genau das liebe ich an ihnen.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Ski: meine Ski mit Beschriftungen -->
+    <section class="abschnitt akzent ski">
+        <h2 class="glitch-titel">Ski</h2>
+
+        <figure class="ski-figur">
+            <div class="ski-bild">
+                <!-- Handy: Ski senkrecht, ab 768px: Ski waagrecht -->
+                <picture>
+                    <source media="(min-width: 768px)" srcset="img/ski-quer.png"
+                            width="1222" height="223">
+                    <img src="img/ski-senkrecht.png" width="338" height="1920"
+                         alt="Meine zwei weissen HEAD-Ski mit schwarzer Race-Bindung">
+                </picture>
+
+                <!-- Beschriftungen, die auf dem Bild sitzen -->
+                <dl class="ski-punkte">
+                    <div class="ski-punkt punkt-skiende">
+                        <dt>Skiende</dt>
+                        <dd>80 mm breit</dd>
+                    </div>
+                    <div class="ski-punkt punkt-bindung">
+                        <dt>Bindung</dt>
+                        <dd>Race-Bindung</dd>
+                    </div>
+                    <div class="ski-punkt punkt-taillierung">
+                        <dt>Taillierung</dt>
+                        <dd>62 mm in der Mitte</dd>
+                    </div>
+                    <div class="ski-punkt punkt-schaufel">
+                        <dt>Schaufel</dt>
+                        <dd>100 mm breit</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <figcaption>Meine HEAD WCR e.GS Rebel Team, 164 cm.</figcaption>
+        </figure>
+    </section>
+
+
+    <!-- Steckbrief: lässt sich auf- und zuklappen -->
+    <details class="steckbrief">
+        <summary class="steckbrief-schalter">
+            <span class="schalter-zu">zum Steckbrief <span aria-hidden="true">↓</span></span>
+            <span class="schalter-offen">weniger <span aria-hidden="true">↑</span></span>
+        </summary>
+
+        <section class="abschnitt stapel steckbrief-inhalt">
+            <h2 class="glitch-titel">Steckbrief</h2>
+
+            <dl class="daten eckdaten steckbrief-liste">
+                <div class="breit">
+                    <dt>Modell</dt>
+                    <dd>HEAD WCR e.GS Rebel Team</dd>
+                </div>
+                <div>
+                    <dt>Disziplin</dt>
+                    <dd>Riesenslalom</dd>
+                </div>
+                <div>
+                    <dt>Länge</dt>
+                    <dd>164 cm</dd>
+                </div>
+                <div>
+                    <dt>Radius</dt>
+                    <dd>19 m</dd>
+                </div>
+                <div>
+                    <dt>Taillierung</dt>
+                    <dd>100/62/80 mm</dd>
+                </div>
+                <div>
+                    <dt>Farben</dt>
+                    <dd>Weiss, Schwarz</dd>
+                </div>
+                <div>
+                    <dt>Meine Ski seit</dt>
+                    <dd>2024</dd>
+                </div>
+            </dl>
+        </section>
+    </details>
+
+
+    <!-- Damals: meine Zeit als Rennfahrerin in der JO -->
+    <section class="abschnitt farbig">
+        <div class="zwei-spalten mittig">
+
+            <!-- Linke Spalte: Titel und Text -->
+            <div class="textblock">
+                <h2>Damals: Stangen</h2>
+                <p>
+                    Ich stehe auf Ski, seit ich denken kann. In der JO Vals bin ich Rennen gefahren.
+                    Das hiess: Stangen, Stangen, Stangen. Bei jedem Wetter, in jeder freien Minute
+                    neben der Schule. Ehrlich gesagt hat es mir selten Spass gemacht.
+                </p>
+            </div>
+
+            <!-- Rechte Spalte: Foto mit Legende -->
+            <figure class="bild bild-schmal">
+                <img src="img/jo-rennen.jpg" width="504" height="659"
+                     alt="Zwei Kinder mit Pokalen auf dem Siegerpodest eines JO-Rennens in Vals">
+                <figcaption>
+                    Freude herrscht.
+                    <small>Foto: Meine Mutter</small>
+                </figcaption>
+            </figure>
+
+        </div>
+    </section>
+
+    <!-- Heute: wie ich jetzt fahre -->
+    <section class="abschnitt stapel">
+        <h2>Heute: Falllinie</h2>
+
+        <div class="zahl-reihe">
+            <!-- Grosse Zahl mit Einheit -->
+            <p class="zahl">
+                <span class="zahl-wert">107</span>
+                <abbr class="zahl-einheit" title="Kilometer pro Stunde">km/h</abbr>
+            </p>
+
+            <p class="zahl-text">
+                Heute fahre ich, wie ich will: möglichst wenige Kurven, möglichst viel Tempo.
+                Ist die Piste frei, suche ich die Falllinie. Meine schnellste Fahrt: 107 km/h,
+                gemessen. Was bleibt, ist das Adrenalin.
+            </p>
+        </div>
+    </section>
+
+    <!-- Eine Fahrt: Video einer Abfahrt -->
+    <section class="abschnitt farbig">
+        <div class="zwei-spalten mittig">
+
+            <!-- Linke Spalte: Titel und Text -->
+            <div class="textblock">
+                <h2>Eine Fahrt</h2>
+                <p>Komm mit auf eine Abfahrt in meinem Skigebiet in Vals.</p>
+            </div>
+
+            <!-- Rechte Spalte: Video -->
+            <video class="video" controls preload="metadata"
+                   poster="img/video-poster.jpg" width="1280" height="720"
+                   aria-label="Video: eine Abfahrt in Vals">
+                <source src="video/skifahren.mp4" type="video/mp4">
+
+                <!-- Fallback: erscheint nur, wenn der Browser kein Video abspielen kann -->
+                <p>
+                    Dein Browser kann dieses Video nicht abspielen.
+                    <a href="video/skifahren.mp4" download>Video herunterladen (MP4)</a>
+                </p>
+            </video>
+
+        </div>
+    </section>
+
+    <!-- Die Leute: Freundschaften aus der JO-Zeit -->
+    <section class="abschnitt">
+        <div class="zwei-spalten mittig bild-links">
+
+            <!-- Titel und Text (im HTML zuerst, auf Desktop rechts) -->
+            <div class="textblock">
+                <h2>Die Leute</h2>
+                <p>
+                    So hart das Training war: Die Leute von damals sind geblieben. Wer zusammen
+                    bei jedem Wetter Stangen fährt, hält auch danach zusammen. Bis heute
+                    verbindet uns mehr als nur der Berg.
+                </p>
+            </div>
+
+            <!-- Foto mit Legende (auf Desktop links) -->
+            <figure class="bild">
+                <img src="img/jo-gruppe.jpg" width="630" height="472"
+                     alt="Sechs junge Leute in Skikleidung stehen Arm in Arm im Schnee, dahinter verschneite Berge im Nebel">
+                <figcaption>Die Leute von damals, heute noch zusammen am Berg.</figcaption>
+            </figure>
+
+        </div>
+    </section>
+
+    <!-- Bildwelt: meine Ski, gross und schräg -->
+    <figure class="bildwelt">
+        <picture>
+            <source media="(min-width: 768px)" srcset="img/bildwelt.jpg">
+            <img src="img/bildwelt-mobile.jpg" width="402" height="502"
+                 alt="Meine weissen HEAD-GS-Ski liegen schräg vor blauem Himmel">
+        </picture>
+    </figure>
+
+    <!-- Im Ziel: Abschluss mit Einladung zum Kontakt -->
+    <section class="abschnitt">
+        <div class="zwei-spalten">
+            <h2>Im Ziel</h2>
+
+            <!-- Rechte Spalte: Text und Button -->
+            <div class="textblock">
+                <p>
+                    Eine Frage zu meinen Ski, ein Pisten-Tipp oder Lust auf eine gemeinsame
+                    Abfahrt? Schreib mir.
+                </p>
+                <a class="button" href="kontakt.html">Schreib mir</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== Fusszeile ===== -->
+<footer class="fusszeile">
+
+    <!-- Links in der Fusszeile -->
+    <nav class="menue" aria-label="Fusszeile">
+        <ul>
+            <li><a href="ueber-mich.html#impressum">Impressum</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Copyright -->
+    <p><small>© 2026 Rahel Albin · Studienprojekt FHGR</small></p>
+
+</footer>
+
+<script src="js/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über mich – Falllinie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Rubik+Glitch&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kopfbereich und Navigation des Figma-Entwurfs -->
+<header class="kopfzeile">
+
+    <!-- Logo: Klick führt zur Startseite -->
+    <a class="logo" href="index.html">Falllinie</a>
+
+    <!-- Menü mit den drei Seiten -->
+    <nav class="menue" aria-label="Hauptmenü">
+        <ul>
+            <!-- aria-current="page" zeigt: Hier bin ich gerade -->
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ueber-mich.html" aria-current="page">Über mich</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Schalter für hell und dunkel -->
+    <button class="umschalter" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+        <span class="umschalter-knopf" aria-hidden="true"></span>
+    </button>
+</header>
+
+<main>
+    <!-- Über mich: Foto und kurze Vorstellung -->
+    <section class="abschnitt">
+        <div class="vorstellung">
+            <h1 class="vorstellung-titel">Über mich</h1>
+
+            <figure class="bild vorstellung-bild">
+                <img src="img/rahel.jpg" width="480" height="701"
+                     alt="Sofortbild von mir.">
+                <figcaption>Das bin ich, ausnahmsweise ohne Skischuhe.</figcaption>
+            </figure>
+
+            <p class="vorstellung-text">
+                Ich bin Rahel und studiere Multimedia Production. Aufgewachsen bin ich in einem
+                kleinen Bergdorf, Skifahren war deshalb nie eine Frage. Neben dem Berg begeistern
+                mich Kunst und kreatives Arbeiten.
+            </p>
+        </div>
+    </section>
+
+    <!-- Eckdaten: kurze Fakten zu mir -->
+    <section class="abschnitt farbig stapel">
+        <h2>Eckdaten zu mir</h2>
+
+        <dl class="daten eckdaten">
+            <div class="breit">
+                <dt>Studium</dt>
+                <dd>Multimedia Production, FHGR</dd>
+            </div>
+            <div>
+                <dt>Aufgewachsen</dt>
+                <dd>Vals</dd>
+            </div>
+            <div>
+                <dt>Lieblingspiste</dt>
+                <dd>Piste Zana</dd>
+            </div>
+            <div>
+                <dt>Auf Ski</dt>
+                <dd>seit ich denken kann</dd>
+            </div>
+            <div>
+                <dt>Neben dem Berg</dt>
+                <dd>Kunst und kreatives Arbeiten</dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- Impressum: Ziel des Links im Footer -->
+    <section class="abschnitt" id="impressum">
+        <div class="zwei-spalten">
+            <h2>Impressum</h2>
+
+            <dl class="daten impressum-liste">
+                <div>
+                    <dt>Verantwortlich</dt>
+                    <dd>
+                        Rahel Albin,
+                        <a href="mailto:rahel.albin@students.fhgr.ch">rahel.albin@students.fhgr.ch</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Projekt</dt>
+                    <dd>Studienprojekt im Modul Interaktive Medien, Multimedia Production, FHGR, Herbstsemester 2026
+                    </dd>
+                </div>
+                <div>
+                    <dt>Hosting</dt>
+                    <dd>Hostpoint AG, Schweiz</dd>
+                </div>
+                <div>
+                    <dt>Schriften</dt>
+                    <dd>Archivo und Rubik Glitch, SIL Open Font License, geladen über Google Fonts</dd>
+                </div>
+                <div>
+                    <dt>Bilder und Video</dt>
+                    <dd>Eigene Aufnahmen, sofern nicht anders vermerkt.</dd>
+                </div>
+                <div>
+                    <dt>Datenschutz</dt>
+                    <dd>
+                        Diese Website verwendet keine Cookies und kein Tracking. Die Schriften werden
+                        von Google Fonts geladen, dabei wird deine IP-Adresse an Google übermittelt.
+                        Das Kontaktformular verschickt keine Daten.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+</main>
+<footer class="fusszeile">
+
+    <!-- Links in der Fusszeile -->
+    <nav class="menue" aria-label="Fusszeile">
+        <ul>
+            <li><a href="ueber-mich.html#impressum" aria-current="page">Impressum</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Copyright -->
+    <p><small>© 2026 Rahel Albin · Studienprojekt FHGR</small></p>
+
+</footer>
+<script src="js/script.js"></script>
+
+</body>
+</html>

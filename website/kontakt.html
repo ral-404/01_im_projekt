@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt – Falllinie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Rubik+Glitch&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Kopfbereich und Navigation des Figma-Entwurfs -->
+<header class="kopfzeile">
+
+    <!-- Logo: Klick führt zur Startseite -->
+    <a class="logo" href="index.html">Falllinie</a>
+
+    <!-- Menü mit den drei Seiten -->
+    <nav class="menue" aria-label="Hauptmenü">
+        <ul>
+            <!-- aria-current="page" zeigt: Hier bin ich gerade -->
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ueber-mich.html">Über mich</a></li>
+            <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Schalter für hell und dunkel -->
+    <button class="umschalter" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+        <span class="umschalter-knopf" aria-hidden="true"></span>
+    </button>
+
+</header>
+
+<main>
+
+    <!-- Kontakt: Intro und Formular -->
+    <section class="abschnitt">
+        <div class="zwei-spalten">
+
+            <!-- Linke Spalte: Titel und Einleitung -->
+            <div class="textblock">
+                <h1>Kontakt</h1>
+                <p>
+                    Du hast eine Frage zu meinen Ski, einen Geheimtipp für eine Piste oder
+                    willst einfach Hallo sagen? Ich freue mich über deine Nachricht.
+                </p>
+            </div>
+
+            <!-- Rechte Spalte: Formular -->
+            <form class="formular" action="#" method="post">
+
+                <!-- Name und E-Mail: auf Desktop nebeneinander -->
+                <div class="feld-reihe">
+                    <div class="feld">
+                        <label class="feld-label" for="name">Name *</label>
+                        <input class="eingabe" type="text" id="name" name="name"
+                               autocomplete="name" placeholder="Vor- und Nachname" required>
+                    </div>
+                    <div class="feld">
+                        <label class="feld-label" for="email">E-Mail *</label>
+                        <input class="eingabe" type="email" id="email" name="email"
+                               autocomplete="email" placeholder="name@beispiel.ch" required>
+                    </div>
+                </div>
+
+                <!-- Anliegen: Auswahlliste -->
+                <div class="feld">
+                    <label class="feld-label" for="anliegen">Anliegen</label>
+                    <select class="eingabe" id="anliegen" name="anliegen">
+                        <option value="">Bitte wählen</option>
+                        <option value="frage">Frage zu meinen Ski</option>
+                        <option value="tipp">Pisten-Tipp</option>
+                        <option value="abfahrt">Gemeinsame Abfahrt</option>
+                        <option value="jo">Ich war auch in der JO</option>
+                        <option value="feedback">Feedback zur Website</option>
+                        <option value="anderes">Etwas anderes</option>
+                    </select>
+                </div>
+
+                <!-- Nachricht -->
+                <div class="feld">
+                    <label class="feld-label" for="nachricht">Nachricht</label>
+                    <textarea class="eingabe" id="nachricht" name="nachricht" rows="5"
+                              placeholder="Deine Nachricht …"></textarea>
+                </div>
+
+                <!-- Trennlinie zum freiwilligen Teil -->
+                <hr class="trennlinie">
+
+                <!-- Freiwilliger Teil: Skiprofil -->
+                <fieldset class="gruppe skiprofil">
+                    <legend class="gruppe-titel">Dein Skiprofil (freiwillig)</legend>
+                    <p class="hinweis">Damit ich dir passende Pisten-Tipps geben kann.</p>
+
+                    <!-- Fahrstil: eine von zwei Optionen -->
+                    <fieldset class="gruppe">
+                        <legend class="feld-label">Wie fährst du?</legend>
+                        <div class="auswahl-reihe">
+                            <label class="auswahl">
+                                <input type="radio" name="fahrstil" value="kurven">
+                                Kurven
+                            </label>
+                            <label class="auswahl">
+                                <input type="radio" name="fahrstil" value="falllinie">
+                                Falllinie
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Geschwindigkeit: Regler -->
+                    <div class="feld">
+                        <div class="regler-kopf">
+                            <label class="feld-label" for="tempo">Ungefähre Geschwindigkeit</label>
+                            <output id="tempo-wert" for="tempo">70 km/h</output>
+                        </div>
+                        <input class="regler" type="range" id="tempo" name="tempo"
+                               min="0" max="130" step="5" value="70">
+                        <div class="skala-beschriftung" aria-hidden="true">
+                            <span>0 km/h</span>
+                            <span>130 km/h</span>
+                        </div>
+                    </div>
+
+                    <!-- Können: Skala von 1 bis 5 -->
+                    <fieldset class="gruppe" aria-describedby="koennen-erklaerung">
+                        <legend class="feld-label">Wie schätzt du dein Können ein?</legend>
+                        <div class="skala">
+                            <label class="skala-wert">
+                                <input class="unsichtbar" type="radio" name="koennen" value="1">
+                                <span>1</span>
+                            </label>
+                            <label class="skala-wert">
+                                <input class="unsichtbar" type="radio" name="koennen" value="2">
+                                <span>2</span>
+                            </label>
+                            <label class="skala-wert">
+                                <input class="unsichtbar" type="radio" name="koennen" value="3">
+                                <span>3</span>
+                            </label>
+                            <label class="skala-wert">
+                                <input class="unsichtbar" type="radio" name="koennen" value="4">
+                                <span>4</span>
+                            </label>
+                            <label class="skala-wert">
+                                <input class="unsichtbar" type="radio" name="koennen" value="5">
+                                <span>5</span>
+                            </label>
+                        </div>
+                        <p class="skala-beschriftung" id="koennen-erklaerung">
+                            <span>1 = Anfänger:in</span>
+                            <span>5 = Rennfahrer:in</span>
+                        </p>
+                    </fieldset>
+                </fieldset>
+
+                <!-- Absenden -->
+                <button class="button" type="submit">Senden</button>
+                <p class="hinweis">
+                    * Pflichtfeld. Dies ist ein Studienprojekt, das Formular verschickt keine Nachrichten.
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+</main>
+<!-- ===== Fusszeile ===== -->
+<footer class="fusszeile">
+
+    <!-- Links in der Fusszeile -->
+    <nav class="menue" aria-label="Fusszeile">
+        <ul>
+            <li><a href="ueber-mich.html#impressum">Impressum</a></li>
+            <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Copyright -->
+    <p><small>© 2026 Rahel Albin · Studienprojekt FHGR</small></p>
+
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

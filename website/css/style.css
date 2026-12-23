@@ -1,0 +1,1360 @@
+/* ===== Farben ===== */
+
+/* ===== Farben ===== */
+
+/* Heller Modus (Standard) */
+:root {
+    /* Seite */
+    --hintergrund-seite: #f4f8fb;
+    --text-standard: #2a2e34;
+    --linie-falllinie: #3e4650;
+
+    /* Kopfzeile */
+    --hintergrund-kopfzeile: #dce8f2;
+    --text-menue: #3e4650;
+
+    /* Gelber Akzent (gleich in beiden Modi) */
+    --hintergrund-akzent: #f9e07f;
+    --text-auf-akzent: #2a2e34;
+
+    /* Text auf Fotos (gleich in beiden Modi) */
+    --text-auf-bild: #f4f8fb;
+
+    /* Schalter */
+    --umschalter-knopf: #2a2e34;
+    --umschalter-hintergrund: #f4f8fb;
+
+     /* Hero: Foto und Verlauf im hellen Modus */
+    --hero-bild: url("../img/hero-hell.jpg");
+    --hero-verlauf: none;
+
+    --hintergrund-flaeche: #dce8f2;   /* farbige Abschnitte */
+    --text-leise: #3e4650;            /* Nebeninfos wie Bildnachweis */
+    --hintergrund-akzent-hell: #ffeda7;   /* Steckbrief */
+}
+
+/* Dunkler Modus: gilt, wenn <html> data-modus="dunkel" hat */
+:root[data-modus="dunkel"] {
+    --hintergrund-seite: #2a2e34;
+    --text-standard: #f4f8fb;
+    --linie-falllinie: #f4f8fb;
+
+    --hintergrund-kopfzeile: #3e4650;
+    --text-menue: #dce8f2;
+
+    --umschalter-knopf: #f9e07f;
+    --umschalter-hintergrund: #2a2e34;
+
+     /* Hero: anderes Foto und dunkler Verlauf für bessere Lesbarkeit */
+    --hero-bild: url("../img/hero-dunkel.jpg");
+    --hero-verlauf: linear-gradient(to right,
+        rgba(42, 56, 77, 0.7),
+        rgba(42, 46, 52, 0.15) 65%,
+        rgba(42, 46, 52, 0));
+
+    --hintergrund-flaeche: #3e4650;
+    --text-leise: #dce8f2;
+}
+
+
+/* ===== Grundlage (zuerst für Handy) ===== */
+
+/* Breite und Höhe inklusive Rahmen und Innenabstand rechnen */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Ganze Seite */
+body {
+    margin: 0;                      /* Standard-Rand des Browsers entfernen */
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-standard);
+    background-color: var(--hintergrund-seite);
+}
+
+/* Titel der Seite (gross, Glitch-Schrift) */
+h1 {
+    margin: 0;
+    font-family: "Rubik Glitch", system-ui, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Titel der Abschnitte */
+h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Absätze */
+p {
+    margin: 0;
+}
+
+/* Kleiner Text, z. B. Bildnachweis */
+small {
+    font-size: 14px;
+}
+
+/* Bilder passen sich der Breite an */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ===== Grundlage für grosse Bildschirme ===== */
+
+@media (min-width: 768px) {
+
+    :root {
+        --inhalt-start: max(145px, calc(50vw - 611px));
+    }
+
+    body {
+        font-size: 20px;
+        font-weight: 500;           /* Medium */
+        line-height: 1.5;
+    }
+
+    h1 {
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-size: 40px;
+        font-weight: 800;           /* ExtraBold */
+    }
+}
+
+
+/* ===== Kopfzeile Mobile ===== */
+
+.kopfzeile {
+    display: flex;
+    align-items: center;            /* alles in der Mitte der Höhe */
+    justify-content: space-between; /* Menü links, Schalter rechts */
+    height: 63px;
+    padding-inline: 24px;           /* Abstand links und rechts */
+    background-color: var(--hintergrund-kopfzeile);
+}
+
+
+/* Logo: auf dem Handy versteckt */
+.logo {
+    display: none;
+    font-family: "Rubik Glitch", system-ui, sans-serif;
+    font-size: 40px;
+    text-transform: uppercase;      /* in Grossbuchstaben anzeigen */
+    text-decoration: none;          /* keine Unterstreichung */
+    color: var(--text-standard);
+}
+
+/* Liste: keine Punkte, Links nebeneinander */
+.menue ul {
+    display: flex;
+    gap: 24px;                      /* Abstand zwischen den Links */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Links im Menü */
+.menue a {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--text-menue);
+}
+
+/* Aktuelle Seite und Maus darüber: unterstrichen */
+.menue a[aria-current="page"],
+.menue a:hover {
+    color: var(--text-standard);
+    text-decoration: underline;
+    text-decoration-thickness: 2px; /* Dicke der Linie */
+    text-underline-offset: 6px;     /* Abstand der Linie zum Text */
+}
+
+
+/* ===== Schalter hell/dunkel ===== */
+
+.umschalter {
+    position: relative;             /* damit der Knopf sich daran ausrichtet */
+    width: 56px;
+    height: 28px;
+    padding: 0;
+    border: 2px solid var(--text-standard);
+    border-radius: 999px;           /* ganz runde Enden */
+    background-color: var(--umschalter-hintergrund);
+    cursor: pointer;                /* Hand-Zeiger bei der Maus */
+}
+
+/* Runder Knopf im Schalter */
+.umschalter-knopf {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;             /* macht einen Kreis */
+    background-color: var(--umschalter-knopf);
+    transition: transform 0.25s ease; /* weiche Bewegung */
+}
+
+/* Dunkler Modus: Knopf rutscht nach rechts */
+[data-modus="dunkel"] .umschalter-knopf {
+    transform: translateX(28px);
+}
+
+
+/* ===== Grosse Bildschirme ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .kopfzeile {
+        height: 80px;
+        padding-inline: 50px;
+        gap: 56px;
+    }
+
+    /* Logo anzeigen */
+    .logo {
+        display: block;
+        margin-right: auto;         /* schiebt den Rest nach rechts */
+    }
+
+    .menue ul {
+        gap: 53px;
+    }
+
+    .menue a {
+        font-size: 20px;
+    }
+
+    .umschalter {
+        width: 71px;
+        height: 35px;
+    }
+
+    .umschalter-knopf {
+        width: 27px;
+        height: 27px;
+    }
+
+    [data-modus="dunkel"] .umschalter-knopf {
+        transform: translateX(36px);
+    }
+}
+
+
+
+
+
+
+/* ===== Falllinie (für Handy) ===== */
+
+/* Masse für die Falllinie und die Tore */
+:root {
+    --linie-links: 14px;
+    --linie-breite: 3px;
+    --tor-groesse: 10px;
+}
+
+/* Body ist der Bezugspunkt für die Linie und die Tore */
+body {
+    position: relative;
+}
+
+/* Die senkrechte Linie über die ganze Seite */
+body::before {
+    content: "";                    /* nötig, sonst wird nichts angezeigt */
+    position: absolute;
+    top: 0;
+    bottom: 0;                      /* von ganz oben bis ganz unten */
+    left: var(--linie-links);
+    width: var(--linie-breite);
+    background-color: var(--linie-falllinie);
+    z-index: 1;                     /* über den Abschnitten */
+    pointer-events: none;           /* Klicks gehen durch die Linie hindurch */
+}
+
+/* Kopfzeile liegt über der Linie und verdeckt sie oben */
+.kopfzeile {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tor: Punkt auf der Linie, neben jedem Titel */
+main h1::before,
+main h2::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--linie-links) + var(--linie-breite) / 2 - var(--tor-groesse) / 2);
+    width: var(--tor-groesse);
+    height: var(--tor-groesse);
+    border: 2px solid var(--linie-falllinie);
+    border-radius: 50%;             /* Kreis */
+    background-color: var(--hintergrund-akzent);
+    z-index: 2;                     /* über der Linie */
+}
+
+/* Tor auf die Mitte der ersten Zeile schieben */
+main h1::before {
+    margin-top: calc(0.5em - var(--tor-groesse) / 2);
+}
+
+main h2::before {
+    margin-top: calc(0.625em - var(--tor-groesse) / 2);
+}
+
+
+/* ===== Falllinie für grosse Bildschirme ===== */
+
+@media (min-width: 768px) {
+
+    :root {
+        /* Falllinie bleibt 81px links vom Abschnittsinhalt */
+        --linie-links: calc(var(--inhalt-start) - 81px);
+        --linie-breite: 4px;
+        --tor-groesse: 14px;
+    }
+
+    main h1::before {
+        margin-top: calc(0.55em - var(--tor-groesse) / 2);
+    }
+
+    main h2::before {
+        margin-top: calc(0.625em - var(--tor-groesse) / 2);
+    }
+}
+
+
+
+/* ===== Hero (zuerst für Handy) ===== */
+
+.hero {
+    position: relative;             /* Bezugspunkt für den Ski */
+    overflow: hidden;               /* was über den Rand ragt, wird abgeschnitten */
+    min-height: 840px;
+    padding: 92px 40px 56px 143px;  /* oben, rechts, unten, links */
+    background-image: var(--hero-verlauf), var(--hero-bild);
+    background-size: cover;         /* Foto füllt die ganze Fläche */
+    background-position: 20% center;
+    color: var(--text-auf-bild);
+}
+
+/* Ski links im Hero */
+.hero-ski {
+    position: absolute;
+    top: -27px;                     /* ragt oben etwas über den Rand */
+    left: 31px;
+    width: 72px;
+    filter: drop-shadow(9px 8px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Textblock: Elemente untereinander mit Abstand */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Titel: jedes Wort auf eine eigene Zeile */
+.hero-titel {
+    width: min-content;
+    text-transform: uppercase;
+}
+
+.hero-untertitel {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+
+/* ===== Hero für grosse Bildschirme ===== */
+
+@media (min-width: 768px) {
+
+    .hero {
+        min-height: 820px;
+        padding: 178px 50px 120px calc(var(--inhalt-start) - 145px + clamp(340px, 26vw, 392px));
+        background-position: center 34%;
+    }
+
+    .hero-ski {
+        top: -112px;
+        left: calc(var(--inhalt-start) - 37px);
+        width: 194px;
+    }
+
+    .hero-text {
+        gap: 24px;
+    }
+
+    .hero-titel {
+        font-size: clamp(64px, 8vw, 120px);
+        line-height: 1;
+    }
+
+    .hero-untertitel {
+        font-size: 40px;
+        font-weight: 800;
+    }
+
+    .hero-einleitung {
+        max-width: 480px;
+    }
+}
+
+
+/* ===== Abschnitte (zuerst für Handy) ===== */
+
+/* Innenabstand für jeden Abschnitt */
+.abschnitt {
+    padding: 56px;
+}
+
+/* Zwei Spalten: auf dem Handy untereinander */
+.zwei-spalten {
+    display: grid;
+    gap: 16px;
+}
+
+
+/* ===== Abschnitte ab 768px (Tablet) ===== */
+
+@media (min-width: 768px) {
+
+    .abschnitt {
+        /* oben, rechts, unten, links */
+        padding: 120px clamp(50px, 9.6vw, 145px) 120px var(--inhalt-start);
+    }
+
+    .zwei-spalten {
+        gap: 24px;
+        max-width: 1222px;
+        margin-inline: 0;
+    }
+
+}
+
+
+/* ===== Zwei Spalten nebeneinander ab 1024px ===== */
+
+@media (min-width: 1024px) {
+
+    .zwei-spalten {
+        grid-template-columns: 5fr 7fr;          /* linke Spalte schmaler als rechte */
+        column-gap: clamp(48px, 6.35vw, 96px);   /* Abstand zwischen den Spalten */
+        align-items: start;                      /* beide Spalten beginnen oben */
+    }
+}
+
+
+/* ===== Farbiger Abschnitt ===== */
+
+.farbig {
+    background-color: var(--hintergrund-flaeche);
+}
+
+
+/* ===== Titel und Text untereinander ===== */
+
+.textblock {
+    display: grid;
+    gap: 12px;
+}
+
+/* ===== Gelbe Abschnitte ===== */
+
+.akzent {
+    background-color: var(--hintergrund-akzent);
+    color: var(--text-auf-akzent);       /* in beiden Modi dunkel */
+}
+
+/* Titel in Glitch-Schrift */
+.glitch-titel {
+    font-family: "Rubik Glitch", system-ui, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+/* Tor passend zur Zeilenhöhe der Glitch-Titel */
+.glitch-titel::before {
+    margin-top: calc(0.55em - var(--tor-groesse) / 2);
+}
+
+/* Ski-Abschnitt unten knapp, der Schalter folgt direkt darunter */
+.abschnitt.ski {
+    padding-bottom: 16px;
+}
+
+
+/* ===== Ski mit Beschriftungen (zuerst für Handy) ===== */
+
+.ski-figur {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+}
+
+.ski-figur figcaption {
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Bild ist Bezugspunkt für die Beschriftungen */
+.ski-bild {
+    position: relative;
+    width: min(180px, 44vw);
+    margin: 24px auto 0;
+}
+
+.ski-bild img {
+    width: 100%;
+}
+
+/* Liste ohne eigene Abstände */
+.ski-punkte {
+    margin: 0;
+}
+
+/* Eine Beschriftung: sitzt mit ihrer linken Mitte auf dem Punkt */
+.ski-punkt {
+    position: absolute;
+    padding-left: 26px;               /* Platz für die Linie */
+    transform: translateY(-50%);      /* vertikal auf den Punkt zentrieren */
+    white-space: nowrap;
+}
+
+.ski-punkt dt {
+    font-size: 14px;
+}
+
+.ski-punkt dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Punkt auf dem Ski */
+.ski-punkt::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 2px solid var(--text-auf-akzent);
+    border-radius: 50%;
+    background-color: var(--hintergrund-akzent);
+}
+
+/* Linie vom Punkt zum Text (auf dem Handy waagrecht) */
+.ski-punkt::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 7px;
+    width: 16px;
+    height: 1.5px;
+    background-color: var(--text-auf-akzent);
+}
+
+/* Lage der Punkte auf dem senkrechten Ski (in % des Bildes) */
+.punkt-schaufel     { left: 68%; top: 11%; }
+.punkt-taillierung  { left: 68%; top: 52%; }
+.punkt-skiende      { left: 68%; top: 95%; }
+
+/* Bindung: Text links vom Punkt */
+.punkt-bindung {
+    left: 32%;
+    top: 65%;
+    padding-left: 0;
+    padding-right: 26px;
+    text-align: right;
+    transform: translate(-100%, -50%);
+}
+
+.punkt-bindung::before {
+    left: auto;
+    right: -7px;
+}
+
+.punkt-bindung::after {
+    left: auto;
+    right: 7px;
+}
+
+
+/* ===== Schalter zum Steckbrief ===== */
+
+.steckbrief-schalter {
+    display: block;
+    padding-bottom: 40px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--text-auf-akzent);
+    background-color: var(--hintergrund-akzent);
+    list-style: none;                 /* Standard-Dreieck entfernen */
+    cursor: pointer;
+}
+
+/* Dreieck in Safari entfernen */
+.steckbrief-schalter::-webkit-details-marker {
+    display: none;
+}
+
+/* Text und Pfeil untereinander */
+.steckbrief-schalter > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.steckbrief-schalter [aria-hidden="true"] {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Je nach Zustand nur einen Text zeigen */
+.steckbrief[open] .schalter-zu,
+.steckbrief:not([open]) .schalter-offen {
+    display: none;
+}
+
+/* Aufgeklappter Steckbrief */
+.steckbrief-inhalt {
+    color: var(--text-auf-akzent);
+    background-color: var(--hintergrund-akzent-hell);
+}
+
+
+/* ===== Ab 768px: Ski waagrecht ===== */
+
+@media (min-width: 768px) {
+
+    .glitch-titel {
+        font-size: 64px;
+    }
+
+    .ski-bild {
+        width: 100%;
+        margin: 75px 0;               /* Platz für Beschriftungen oben und unten */
+    }
+
+    .ski-punkt dd {
+        font-size: 16px;
+    }
+
+    /* Beschriftung oben: Text über dem Punkt, Linie senkrecht nach unten */
+    .punkt-skiende,
+    .punkt-bindung {
+        top: 25%;
+        padding: 0 0 75px 10px;
+        text-align: left;
+        transform: translateY(-100%);
+    }
+
+    /* Beschriftung unten: Text unter dem Punkt, Linie senkrecht nach oben */
+    .punkt-taillierung,
+    .punkt-schaufel {
+        top: 75%;
+        padding: 75px 0 0 10px;
+        transform: none;
+    }
+
+    /* Punkt auf der Höhe der Bildstelle */
+    .ski-punkt::before,
+    .punkt-bindung::before {
+        top: auto;
+        left: -7px;
+        right: auto;
+        margin-top: 0;
+    }
+
+    .punkt-skiende::before,
+    .punkt-bindung::before {
+        bottom: -7px;
+    }
+
+    .punkt-taillierung::before,
+    .punkt-schaufel::before {
+        top: -7px;
+    }
+
+    /* Linie senkrecht */
+    .ski-punkt::after,
+    .punkt-bindung::after {
+        left: -0.75px;
+        right: auto;
+        width: 1.5px;
+        height: 68px;
+    }
+
+    .punkt-skiende::after,
+    .punkt-bindung::after {
+        top: auto;
+        bottom: 7px;
+    }
+
+    .punkt-taillierung::after,
+    .punkt-schaufel::after {
+        top: 7px;
+    }
+
+    /* Lage der Punkte auf dem waagrechten Ski */
+    .punkt-skiende     { left: 4.5%; }
+    .punkt-bindung     { left: 38%; }
+    .punkt-taillierung { left: 57%; }
+    .punkt-schaufel    { left: 84.5%; }
+}
+
+
+/* ===== Ab 1024px: Steckbrief in vier Spalten ===== */
+
+@media (min-width: 1024px) {
+
+    .steckbrief-liste {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* ===== Bild mit Legende ===== */
+
+.bild {
+    display: grid;
+    gap: 8px;                       /* Abstand zwischen Foto und Legende */
+    margin: 0;                      /* Standard-Rand von <figure> entfernen */
+}
+
+.bild img {
+    width: 100%;
+    border-radius: 4px;             /* runde Ecken */
+}
+
+.bild figcaption {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Bildnachweis auf eigener Zeile, etwas heller */
+.bild small {
+    display: block;
+    color: var(--text-leise);
+}
+
+
+/* ===== Ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .textblock {
+        gap: 24px;
+    }
+
+    .bild {
+        gap: 12px;
+    }
+
+    .bild img {
+        border-radius: 10px;
+    }
+}
+
+
+/* ===== Ab 1024px: Spalten vertikal zentrieren ===== */
+
+@media (min-width: 1024px) {
+
+    .mittig {
+        align-items: center;
+    }
+}
+
+/* ===== Elemente untereinander mit Abstand ===== */
+
+.stapel {
+    display: grid;
+    gap: 16px;
+}
+
+
+/* ===== Zahl und Text (zuerst für Handy) ===== */
+
+/* Zahl und Text untereinander */
+.zahl-reihe {
+    display: grid;
+    gap: 16px;
+}
+
+/* Zahl und Einheit nebeneinander, auf derselben Grundlinie */
+.zahl {
+    display: flex;
+    align-items: baseline;          /* Unterkante der Buchstaben auf einer Linie */
+    gap: 10px;
+    font-family: "Rubik Glitch", system-ui, sans-serif;
+    white-space: nowrap;            /* nie umbrechen */
+}
+
+.zahl-wert {
+    font-size: clamp(72px, 25vw, 112px);
+    line-height: 1;
+}
+
+.zahl-einheit {
+    font-size: clamp(20px, 6vw, 28px);
+    text-decoration: none;          /* Browser unterstreicht <abbr> sonst gepunktet */
+}
+
+
+/* ===== Ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .stapel {
+        gap: 48px;
+    }
+
+    .zahl {
+        gap: 16px;
+    }
+
+    .zahl-wert {
+        font-size: clamp(112px, 15.9vw, 240px);
+    }
+
+    .zahl-einheit {
+        font-size: clamp(28px, 4.2vw, 64px);
+        line-height: 1.1;
+    }
+}
+
+
+/* ===== Ab 1024px: Zahl links, Text rechts ===== */
+
+@media (min-width: 1024px) {
+
+    .zahl-reihe {
+        grid-template-columns: auto minmax(0, 480px);
+        column-gap: clamp(48px, 6.35vw, 96px);
+        align-items: end;           /* beide Spalten unten bündig */
+    }
+
+    .zahl-text {
+        padding-bottom: 24px;       /* Text etwas höher, wie in Figma */
+    }
+}
+
+/* ===== Video ===== */
+
+.video {
+    display: block;
+    width: 100%;                    /* so breit wie die Spalte */
+    height: auto;
+    aspect-ratio: 16 / 9;           /* Seitenverhältnis wie in Figma */
+    object-fit: cover;              /* Vorschaubild füllt die Fläche */
+    border-radius: 4px;
+    background-color: var(--hintergrund-seite); /* Fläche, solange nichts geladen ist */
+}
+
+@media (min-width: 768px) {
+
+    .video {
+        border-radius: 10px;
+    }
+}
+
+/* ===== Foto links, Text rechts (nur ab 1024px) ===== */
+
+@media (min-width: 1024px) {
+
+    /* Breite Spalte links für das Foto */
+    .bild-links {
+        grid-template-columns: 7fr 5fr;
+    }
+
+    /* Foto an die erste Stelle schieben */
+    .bild-links .bild {
+        order: -1;
+    }
+}
+
+/* Schmaleres Bild, z. B. bei «Damals: Stangen» */
+.bild-schmal {
+    max-width: 504px;
+}
+
+/* ===== Bildwelt: Bild über die ganze Breite ===== */
+
+.bildwelt {
+    margin: 0;                      /* Standard-Rand von <figure> entfernen */
+}
+
+.bildwelt img {
+    width: 100%;                    /* ganze Breite */
+    max-height: 760px;              /* auf sehr breiten Bildschirmen nicht zu hoch */
+    object-fit: cover;              /* Bild füllt die Fläche ohne Verzerrung */
+}
+
+/* ===== Button ===== */
+
+.button {
+    justify-self: start;            /* im Grid nur so breit wie der Text */
+    display: inline-block;
+    margin-top: 4px;                /* zusammen mit dem gap: 16px Abstand zum Text */
+    padding: 12px 24px;             /* oben/unten, links/rechts */
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;          /* keine Unterstreichung wie bei Links */
+    color: var(--hintergrund-seite);           /* Farben umgekehrt */
+    background-color: var(--text-standard);
+    transition: background-color 0.2s ease;    /* weicher Farbwechsel */
+}
+
+/* Maus darüber: etwas hellere Fläche */
+.button:hover {
+    background-color: var(--text-menue);
+}
+
+
+/* ===== Button ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .button {
+        margin-top: 8px;            /* zusammen mit dem gap: 32px Abstand zum Text */
+        font-size: 16px;
+    }
+}
+
+/* ===== Fusszeile (für Handy) ===== */
+
+.fusszeile {
+    display: flex;
+    flex-direction: column;         /* Links und Copyright untereinander */
+    gap: 12px;
+    padding: 40px 56px;
+    background-color: var(--hintergrund-flaeche);
+}
+
+
+/* ===== Fusszeile ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .fusszeile {
+        flex-direction: row;            /* nebeneinander */
+        justify-content: space-between; /* Links links, Copyright rechts */
+        align-items: center;
+        /* oben, rechts, unten, links – links gleich wie bei .abschnitt */
+        padding: 48px clamp(50px, 9.6vw, 145px) 48px var(--inhalt-start);
+    }
+
+    /* Abstand zwischen den Footer-Links kleiner als oben im Menü */
+    .fusszeile .menue ul {
+        gap: 32px;
+    }
+}
+
+
+/* ===== Formular (zuerst für Handy) ===== */
+
+/* Karte um das ganze Formular */
+.formular {
+    display: grid;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 8px;
+    background-color: var(--hintergrund-flaeche);
+}
+
+/* Ein Feld: Beschriftung über Eingabe */
+.feld {
+    display: grid;
+    gap: 6px;
+}
+
+/* Name und E-Mail: auf dem Handy untereinander */
+.feld-reihe {
+    display: grid;
+    gap: 20px;
+}
+
+/* Beschriftungen */
+.feld-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Eingabefelder, Auswahlliste, Textbereich */
+.eingabe {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--text-leise);
+    border-radius: 4px;
+    font: inherit;                  /* Schrift der Seite übernehmen */
+    font-size: 16px;                /* verhindert Zoomen auf dem iPhone */
+    color: var(--text-standard);
+    background-color: var(--hintergrund-seite);
+}
+
+/* Platzhalter-Text etwas leiser */
+.eingabe::placeholder {
+    color: var(--text-leise);
+    opacity: 1;                     /* Firefox macht ihn sonst noch heller */
+}
+
+/* Nachricht: höher, nur in der Höhe veränderbar */
+textarea.eingabe {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Trennlinie vor dem Skiprofil */
+.trennlinie {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--text-leise);
+}
+
+/* Gruppen: Standard-Rahmen von <fieldset> entfernen */
+.gruppe {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.gruppe legend {
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+/* Skiprofil: grösserer Abstand zwischen den Teilen */
+.skiprofil {
+    gap: 20px;
+}
+
+.skiprofil > legend {
+    margin-bottom: 4px;
+}
+
+.gruppe-titel {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Kleine Hinweise */
+.hinweis {
+    font-size: 14px;
+    color: var(--text-leise);
+}
+
+
+/* ===== Auswahl Fahrstil (Radio-Karten) ===== */
+
+.auswahl-reihe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.auswahl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--text-leise);
+    border-radius: 4px;
+    font-weight: 700;
+    background-color: var(--hintergrund-seite);
+    cursor: pointer;
+}
+
+.auswahl input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--text-standard);   /* Farbe des Radio-Punkts */
+}
+
+/* Ausgewählt: dickerer, dunkler Rahmen */
+.auswahl:has(input:checked) {
+    border: 2px solid var(--text-standard);
+    padding: 13px 15px;                   /* 1px weniger, damit nichts springt */
+}
+
+
+/* ===== Regler Geschwindigkeit ===== */
+
+.regler-kopf {
+    display: flex;
+    justify-content: space-between;       /* Beschriftung links, Wert rechts */
+    font-weight: 700;
+}
+
+.regler {
+    width: 100%;
+    accent-color: var(--text-standard);   /* Farbe von Füllung und Griff */
+}
+
+/* Beschriftung links und rechts unter Regler und Skala */
+.skala-beschriftung {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-leise);
+}
+
+
+/* ===== Skala Können 1–5 ===== */
+
+.skala {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);   /* fünf gleich breite Felder */
+    gap: 8px;
+}
+
+.skala-wert {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1px solid var(--text-leise);
+    border-radius: 4px;
+    font-weight: 700;
+    background-color: var(--hintergrund-seite);
+    cursor: pointer;
+}
+
+/* Ausgewählt: Farben umgekehrt */
+.skala-wert:has(input:checked) {
+    color: var(--hintergrund-seite);
+    background-color: var(--text-standard);
+    border-color: var(--text-standard);
+}
+
+
+/* ===== Fokus für die Skala: die Radio-Punkte sind unsichtbar ===== */
+
+.skala-wert:has(input:focus-visible) {
+    outline: auto;                  /* Standard-Rahmen des Browsers */
+}
+
+
+/* ===== Nur für Screenreader sichtbar ===== */
+
+.unsichtbar {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ===== Formular ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .formular {
+        gap: 24px;
+        padding: 40px;
+    }
+
+    .feld-reihe {
+        grid-template-columns: 1fr 1fr;   /* Name und E-Mail nebeneinander */
+        gap: 24px;
+    }
+
+    .feld-label {
+        font-size: 16px;
+    }
+
+    .skiprofil {
+        gap: 24px;
+    }
+
+    .gruppe-titel {
+        font-size: 24px;
+    }
+}
+
+/* ===== Vorstellung «Über mich» (zuerst für Handy) ===== */
+
+/* Reihenfolge auf dem Handy: Titel, Foto, Text */
+.vorstellung {
+    display: grid;
+    gap: 16px;
+    grid-template-areas:
+        "titel"
+        "bild"
+        "text";
+}
+
+.vorstellung-titel {
+    grid-area: titel;
+}
+
+.vorstellung-bild {
+    grid-area: bild;
+    justify-self: center;           /* Foto auf dem Handy mittig */
+    max-width: 259px;
+}
+
+.vorstellung-text {
+    grid-area: text;
+}
+
+
+/* ===== Liste mit Bezeichnung und Wert ===== */
+
+.daten {
+    display: grid;
+    gap: 14px 17px;                 /* Zeilen, Spalten */
+    margin: 0;
+}
+
+/* Ein Eintrag: Linie oben, Bezeichnung über Wert */
+.daten div {
+    display: grid;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 1px solid currentColor;   /* Linie in der aktuellen Textfarbe */
+}
+
+.daten dd {
+    margin: 0;                      /* Browser rückt <dd> sonst nach rechts ein */
+}
+
+/* Links in der Liste, z. B. E-Mail */
+.daten a {
+    color: inherit;
+}
+
+
+/* ===== Eckdaten: Wert gross und fett ===== */
+
+.eckdaten {
+    grid-template-columns: 1fr 1fr; /* zwei Spalten auf dem Handy */
+}
+
+.eckdaten .breit {
+    grid-column: span 2;            /* über zwei Spalten */
+}
+
+.eckdaten dd {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+
+/* ===== Impressum: Bezeichnung fett ===== */
+
+.impressum-liste {
+    gap: 10px;
+}
+
+.impressum-liste dt {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ===== Ab 768px ===== */
+
+@media (min-width: 768px) {
+
+    .vorstellung {
+        gap: 24px;
+    }
+
+    .daten {
+        gap: 20px 24px;
+    }
+
+    .daten div {
+        gap: 4px;
+        padding-top: 14px;
+    }
+
+    .eckdaten dt {
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .eckdaten dd {
+        font-size: 24px;
+    }
+
+    .impressum-liste dt {
+        font-size: 16px;
+    }
+}
+
+
+/* ===== Ab 1024px ===== */
+
+@media (min-width: 1024px) {
+
+    /* Foto links über beide Zeilen, Titel und Text rechts */
+    .vorstellung {
+        grid-template-columns: 5fr 7fr;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas:
+            "bild titel"
+            "bild text";
+        column-gap: clamp(48px, 6.35vw, 96px);
+    }
+
+    .vorstellung-bild {
+        justify-self: stretch;      /* Foto füllt die Spalte */
+        max-width: none;
+    }
+
+    /* Titel unten in der oberen Zeile, Text oben in der unteren:
+       zusammen stehen sie in der Mitte neben dem Foto */
+    .vorstellung-titel {
+        align-self: end;
+    }
+
+    .vorstellung-text {
+        align-self: start;
+    }
+
+    /* Eckdaten: drei Spalten */
+    .eckdaten {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
